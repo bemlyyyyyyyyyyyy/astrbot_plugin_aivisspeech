@@ -189,7 +189,7 @@ class AivisSpeechPlugin(Star):
             return None
 
         text_parts = []
-        for comp in resp.result_chain.components:
+        for comp in resp.result_chain.chain:
             if isinstance(comp, Comp.Plain):
                 text_parts.append(comp.text)
 
