@@ -1,0 +1,65 @@
+{
+  "api": {
+    "type": "object",
+    "description": "AivisSpeech API 连接设置",
+    "items": {
+      "base_url": {
+        "type": "string",
+        "description": "AivisSpeech API 服务地址",
+        "default": "http://192.168.1.162:10101"
+      },
+      "timeout": {
+        "type": "int",
+        "description": "API 请求超时时间（秒）",
+        "default": 15
+      }
+    }
+  },
+  "auto_tts": {
+    "type": "bool",
+    "description": "是否开启自动语音生成",
+    "default": true,
+    "hint": "开启后机器人每条文字回复都会自动生成语音"
+  },
+  "private_chat": {
+    "type": "bool",
+    "description": "私聊中是否自动生成语音",
+    "default": true
+  },
+  "group_chat": {
+    "type": "bool",
+    "description": "群聊中是否自动生成语音",
+    "default": true
+  },
+  "random_speaker": {
+    "type": "bool",
+    "description": "是否随机选择声线（关闭则轮换）",
+    "default": true
+  },
+  "max_text_length": {
+    "type": "int",
+    "description": "最大文本长度（超过则跳过语音生成）",
+    "default": 300,
+    "hint": "超过此长度的文本不生成语音"
+  },
+  "exclude_commands": {
+    "type": "list",
+    "description": "排除的命令前缀",
+    "items": {
+      "type": "string",
+      "description": "命令前缀"
+    },
+    "default": ["/esj", "/tts", "/hapi"],
+    "hint": "以这些开头的消息不生成语音"
+  },
+  "exclude_prefixes": {
+    "type": "list",
+    "description": "排除的消息前缀",
+    "items": {
+      "type": "string",
+      "description": "消息前缀"
+    },
+    "default": ["/"],
+    "hint": "以这些前缀开头的消息不生成语音"
+  }
+}
